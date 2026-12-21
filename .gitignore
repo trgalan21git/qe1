@@ -1,0 +1,19 @@
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/*.tfvars.example
+terraform/crash.log
+
+# Databricks bundle
+.databricks/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Editor / OS
+.vscode/
+Thumbs.db
