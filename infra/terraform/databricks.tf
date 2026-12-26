@@ -35,3 +35,29 @@ resource "databricks_mws_permission_assignment" "prod" {
 
   depends_on = [databricks_metastore_assignment.prod]
 }
+
+# Let the test principal use the test workspace
+resource "databricks_entitlements" "test" {
+  provider             = databricks.account
+  service_principal_id = databricks_service_principal.test.id
+  workspace_access     = true
+
+  provider_config {
+    workspace_id = data.azurerm_databricks_workspace.test.workspace_id
+  }
+
+  depends_on = [databricks_mws_permission_assignment.test]
+}
+
+# Let the prod principal use the prod workspace
+resource "databricks_entitlements" "prod" {
+  provider             = databricks.account
+  service_principal_id = databricks_service_principal.prod.id
+  workspace_access     = true
+
+  provider_config {
+    workspace_id = azapi_resource.prod_workspace.output.properties.workspaceId
+  }
+
+  depends_on = [databricks_mws_permission_assignment.prod]
+}
