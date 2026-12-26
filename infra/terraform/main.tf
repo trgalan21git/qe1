@@ -9,7 +9,7 @@ resource "azurerm_resource_group" "prod" {
   name     = var.prod_resource_group
   location = var.location
 
-    lifecycle {
+  lifecycle {
     prevent_destroy = true
   }
 }
@@ -36,7 +36,7 @@ resource "azapi_resource" "prod_workspace" {
     "properties.computeMode"
   ]
 
-    lifecycle {
+  lifecycle {
     prevent_destroy = true
   }
 }
