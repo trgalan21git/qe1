@@ -11,11 +11,15 @@ output "prod_compute_mode" {
 }
 
 output "test_workspace_id" {
-  value = data.azurerm_databricks_workspace.test.workspace_id
+  value = azapi_resource.test_workspace.output.properties.workspaceId
 }
 
 output "test_workspace_url" {
-  value = "https://${data.azurerm_databricks_workspace.test.workspace_url}"
+  value = "https://${azapi_resource.test_workspace.output.properties.workspaceUrl}"
+}
+
+output "test_compute_mode" {
+  value = azapi_resource.test_workspace.output.properties.computeMode
 }
 
 output "sp_test_client_id" {
